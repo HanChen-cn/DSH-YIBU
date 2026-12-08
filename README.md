@@ -50,10 +50,14 @@
 
 本项目在原作基础上做加法:接入 DSH 联动(工作动态 / 余额 / token 气泡、点击跳会话)与抛掷物理增强(跨屏、边缘反弹),原作的键鼠监听与全部角色交互均予保留。版权归原作者所有,使用与再分发请遵循原作许可协议。
 
+## 许可
+
+本项目以 [MIT 协议](LICENSE)开源(© 2026 HanChen-cn)。其中 `runtime/pet/` 桌宠本体衍生自 YIERBUBU,其著作权归原作者所有,该部分请遵循原作许可协议。
+
 ## 发版(维护者)
 
 ```bash
-git tag v0.x.y && git push origin main --tags
+git tag v0.x.y && git push origin master --tags
 ```
 
 CI 自动完成:Windows 构建桌宠 → 生成 sha256 校验 → 创建 Release 并上传附件。下载地址指向 `releases/latest`,发版无需改代码。
