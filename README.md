@@ -52,7 +52,7 @@
 
 ## 许可
 
-本项目以 [MIT 协议](LICENSE)开源(© 2026 HanChen-cn)。其中 `runtime/pet/` 桌宠本体衍生自 YIERBUBU,其著作权归原作者所有,该部分请遵循原作许可协议。
+本项目以 [MIT 协议](LICENSE)开源。其中 `runtime/pet/` 桌宠本体衍生自 YIERBUBU,其著作权归原作者所有,该部分请遵循原作许可协议。
 
 ## 发版(维护者)
 
