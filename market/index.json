@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "title": {
+    "en": "YIBU-DSH Plugins",
+    "zh": "YIBU-DSH 插件"
+  },
+  "description": {
+    "en": "Plugin index for DSH-YIBU, the Yier Bubu desktop pet for DeepSeek Harness.",
+    "zh": "「一二和布布」DSH 桌宠插件索引。"
+  },
+  "metadata": {
+    "categories": {},
+    "labels": {},
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-yibu",
+      "title": {
+        "en": "Yier Bubu Pet for DSH",
+        "zh": "一二和布布 DSH 桌宠"
+      },
+      "description": {
+        "en": "Desktop pet with work-status bubbles, balance and token meters, and click-to-jump session switching, with cross-screen throw physics.",
+        "zh": "桌宠头顶工作动态气泡、余额与 token 用量，点击气泡跳转 DSH 会话；拖拽甩抛跨屏飞行、屏幕边缘物理反弹。"
+      },
+      "icon": "https://raw.githubusercontent.com/HanChen-cn/YIBU-DSH/master/icon.png",
+      "author": "HanChen-cn",
+      "homepage": "https://github.com/HanChen-cn/YIBU-DSH",
+      "repository": {
+        "url": "https://github.com/HanChen-cn/YIBU-DSH"
+      },
+      "metadata": {
+        "keywords": ["pet", "desktop", "bubble", "dsh", "yibu"],
+        "labels": [],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishTimestamp": 1796715145,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/HanChen-cn/YIBU-DSH",
+            "commit": "45415554244c437c2fc1e6eaeaec944f9c979828"
+          },
+          "engines": {}
+        }
+      ]
+    }
+  ]
+}
