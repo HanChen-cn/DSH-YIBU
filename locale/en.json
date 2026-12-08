@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Yibupet desktop pet bridge",
+    "description": "Connects the YIERBUBU desktop pet (Yier and Bubu) to DeepSeek Harness: live work-status speech bubbles, balance bubble, and drag-throw with screen-edge physics bounce. Global keyboard/mouse listening stays intact.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "yibupet-dsh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "把「一二和布布」桌宠接进 DeepSeek Harness：工作动态气泡、余额气泡、抛掷边缘物理反弹，键鼠实时监听原样保留。",
+  "type": "module",
+  "icon": "icon.png",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.png",
+    "runtime/pet-dist"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.2.1-rc.2": "compatible",
+        "0.2.1-rc.3": "compatible",
+        "0.2.2-alpha.2": "compatible"
+      }
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    }
+  },
+  "_comment": [
+    "yibupet-dsh：YIERBUBU 桌宠的 DSH 桥接插件（宿主半侧 + 浏览器半侧）。",
+    "icon —— 一二头像（YIERBUBU 应用图标）。",
+    "exports['./client'] —— 浏览器半侧：消费 focusSession 意图,调 uiWorkspace.openSession 切会话。",
+    "宿主职责：session/event → 工作动态快照；token 用量累计；周期余额查询；",
+    "loopback 桥接服务（桌宠轮询）+ webServer 前缀路由（浏览器半侧轮询）共享同一状态。",
+    "桌面渲染由 runtime/pet（YIERBUBU Tauri 桌宠）承担；",
+    "一键化：桌宠 EXE 走 Releases 分发，插件启动时自动下载到 ~/.dsh/yibupet-dsh/pet/ 并拉起",
+    "（YIBUPET_NO_AUTOSTART=1 可关，YIBUPET_PET_URL/YIBUPET_PET_EXE 可定制）。"
+  ]
+}

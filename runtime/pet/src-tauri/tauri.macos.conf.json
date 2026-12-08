@@ -1,0 +1,19 @@
+{
+  "identifier": "local.yierbubu.desktop",
+  "app": {
+    "trayIcon": {
+      "id": "pet-tray",
+      "iconPath": "icons/yier-tray.png",
+      "tooltip": "一二和布布",
+      "showMenuOnLeftClick": true
+    }
+  },
+  "bundle": {
+    "targets": ["app", "dmg"],
+    "icon": ["icons/icon.icns", "icons/icon.png"],
+    "macOS": {
+      "signingIdentity": "-",
+      "hardenedRuntime": false
+    }
+  }
+}

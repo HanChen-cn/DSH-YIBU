@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>桌宠快捷菜单</title>
+  <script type="module" src="/src/petMenu.ts"></script>
+</head>
+<body>
+  <div role="menu" aria-label="桌宠快捷菜单">
+    <button role="menuitem" data-action="settings">设置…</button>
+    <hr>
+    <button role="menuitem" data-action="hide">隐藏桌宠</button>
+    <button role="menuitem" data-action="pause" id="pause">暂停键鼠响应</button>
+    <button role="menuitem" data-action="enablePassThrough">开启鼠标穿透</button>
+    <button role="menuitem" data-action="checkBalance" id="check-balance">看看余额</button>
+    <button role="menuitem" data-action="reset">重置位置</button>
+    <hr>
+    <button role="menuitem" data-action="quit">退出</button>
+  </div>
+</body>
+</html>

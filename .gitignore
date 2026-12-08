@@ -1,0 +1,21 @@
+# ===== YIBUPET-DSH 根级忽略规则 =====
+# （runtime/pet/.gitignore 另有按子目录生效的同款规则，此处兜底 + 补充）
+
+# --- 构建产物与依赖：可再生，绝不入库（target 单项 4GB+）---
+**/node_modules/
+runtime/pet/dist/
+runtime/pet/src-tauri/target/
+runtime/pet/src-tauri/gen/
+
+# --- 打包产物（npm pack 输出的插件包）---
+*.tgz
+
+# --- 桌宠 EXE 不入库：发布到 Releases，插件首次运行自动下载 ---
+runtime/pet-dist/*.exe
+runtime/pet-dist/*.exe.bak
+runtime/pet-dist/*.download
+
+# --- 运行时/系统杂物 ---
+*.log
+Thumbs.db
+.DS_Store
