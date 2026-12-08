@@ -1223,7 +1223,7 @@ async function startBearScene(
       setProjectionEnabled(payload.keyProjection);
       selectCharacter(payload.character);
     });
-    // DSH 桥接：工作动态 / 余额状态（yibupet-dsh 插件轮询推送）
+    // DSH 桥接：工作动态 / 余额状态（dsh-yibu 插件轮询推送）
     void petWindow.listen<unknown>('pet-bridge-state', ({ payload }) => {
       bubble.applyBridge(payload, performance.now());
       scheduleBubbleFrame();

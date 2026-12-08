@@ -1,5 +1,5 @@
 /**
- * yibupet-dsh 插件入口：Cordis 宿主插件。
+ * dsh-yibu 插件入口：Cordis 宿主插件。
  *
  * 职责（宿主半侧）：
  *   1. 监听 session/event → 工作动态快照（thinking/working/result/waiting/success/error + 任务文案）
@@ -33,7 +33,7 @@ export const inject = ['webServer', 'agentDefaultModel', 'credentials'];
 const BALANCE_PERIOD_MS = 30 * 60 * 1000;
 
 /** webServer 前缀路由段（浏览器半侧 fetch 用）。 */
-const WEB_ROUTE_SEGMENT = '/yibupet-7341';
+const WEB_ROUTE_SEGMENT = '/dsh-yibu-7341';
 
 /** 宿主插件主体。 */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- DSH 注入的 ctx 无静态类型
@@ -69,7 +69,7 @@ export function apply(ctx) {
 
   // ---------- 会话事件 ----------
   const disposeWatch = registerSessionWatch({ ctx, state, workStatus, publish, log, tokens });
-  ctx.effect(() => disposeWatch, 'yibupet-dsh: session watch');
+  ctx.effect(() => disposeWatch, 'dsh-yibu: session watch');
 
   // ---------- 余额 ----------
   const balancePoll = createBalancePoll({ ctx, log });
@@ -85,7 +85,7 @@ export function apply(ctx) {
   void refreshBalance(false);
   const balanceTimer = setInterval(() => void refreshBalance(false), BALANCE_PERIOD_MS);
   balanceTimer.unref?.();
-  ctx.effect(() => () => clearInterval(balanceTimer), 'yibupet-dsh: balance timer');
+  ctx.effect(() => () => clearInterval(balanceTimer), 'dsh-yibu: balance timer');
 
   // ---------- 桥接核心（loopback 与 web 前缀路由共用） ----------
   const core = createBridgeCore({
@@ -95,7 +95,7 @@ export function apply(ctx) {
       // 「切到某条会话」意图：写进状态，浏览器半侧轮询到后调 uiWorkspace.openSession
       state.focusSession = { sessionId, ts: Date.now() };
       publish();
-      log.info(`[yibupet] 焦点会话意图：${sessionId}`);
+      log.info(`[dsh-yibu] 焦点会话意图：${sessionId}`);
     },
   });
   coreRef = core;
@@ -104,9 +104,9 @@ export function apply(ctx) {
   const bridge = createBridgeServer({ log, core });
   void bridge
     .start()
-    .then(() => log.info('[yibupet-dsh] 已就绪：桌宠可从发现文件接入'))
-    .catch((e) => log.warn('[yibupet-dsh] 桥接服务启动失败：' + (e instanceof Error ? e.message : String(e))));
-  ctx.effect(() => () => bridge.stop(), 'yibupet-dsh: bridge server');
+    .then(() => log.info('[dsh-yibu] 已就绪：桌宠可从发现文件接入'))
+    .catch((e) => log.warn('[dsh-yibu] 桥接服务启动失败：' + (e instanceof Error ? e.message : String(e))));
+  ctx.effect(() => () => bridge.stop(), 'dsh-yibu: bridge server');
 
   // ---------- webServer 前缀路由（浏览器半侧） ----------
   if (typeof ctx.webServer?.register === 'function') {
@@ -116,7 +116,7 @@ export function apply(ctx) {
   // ---------- 桌宠一键化：未运行则从包内拉起（独立运行用户不受影响） ----------
   void ensurePetRunning({ log })
     .then((r) => {
-      if (r.launched) log.info('[yibupet-dsh] 桌宠自动拉起完成');
+      if (r.launched) log.info('[dsh-yibu] 桌宠自动拉起完成');
     })
     .catch(() => {});
 }

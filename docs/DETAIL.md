@@ -1,4 +1,4 @@
-# 一二布布桌宠桥接（yibupet-dsh）
+# 一二布布桌宠桥接（dsh-yibu）
 
 把「一二和布布」桌宠（YIERBUBU）接进 DeepSeek Harness 的桥接插件。
 
@@ -16,10 +16,10 @@ DSH 宿主（本插件 index.js）                 桌宠（runtime/pet，Tauri 
   session/event → 工作动态快照                 轮询 GET /state（counter 增量）
   周期余额查询 → 余额快照          ──HTTP──►   头顶消息气泡渲染
   loopback 桥接服务（随机端口）                拖拽抛掷 + 边缘物理反弹
-  发现文件 ~/.dsh/yibupet-dsh/bridge.json      全局键鼠监听（Rust Raw Input）
+  发现文件 ~/.dsh/dsh-yibu/bridge.json      全局键鼠监听（Rust Raw Input）
 ```
 
-- 桥接地址写在 `~/.dsh/yibupet-dsh/bridge.json`，桌宠启动时读取并持续轮询（`?since=counter` 增量）。
+- 桥接地址写在 `~/.dsh/dsh-yibu/bridge.json`，桌宠启动时读取并持续轮询（`?since=counter` 增量）。
 - DSH 重启后端口会变，桌宠重新读发现文件即可重连。
 - 桥接只绑 `127.0.0.1`，外部网卡不可见。
 

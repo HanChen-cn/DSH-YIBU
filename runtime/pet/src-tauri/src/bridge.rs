@@ -1,6 +1,6 @@
-//! 桥接客户端：长轮询 yibupet-dsh 插件的 loopback `/state`，把工作动态与余额推给渲染端。
+//! 桥接客户端：长轮询 dsh-yibu 插件的 loopback `/state`，把工作动态与余额推给渲染端。
 //!
-//! 发现文件 `~/.dsh/yibupet-dsh/bridge.json`（由插件写出）给出服务地址；DSH 重启后端口会变，
+//! 发现文件 `~/.dsh/dsh-yibu/bridge.json`（由插件写出）给出服务地址；DSH 重启后端口会变，
 //! 连接失败时重新读发现文件重连。传输用极简 HTTP/1.1（loopback + content-length，读到 EOF），
 //! 零新增依赖。状态变化经 `pet-bridge-state` 事件发给 main 窗口，连接状态经 `pet-bridge-status`。
 //!
@@ -25,11 +25,11 @@ const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
 /// 长轮询挂起时长（ms）：服务端上限 30s，留 5s 网络余量。
 const LONGPOLL_WAIT_MS: u64 = 25_000;
 
-/// 发现文件路径：`$DSH_HOME/yibupet-dsh/bridge.json`，否则用户主目录下的 `.dsh/...`。
+/// 发现文件路径：`$DSH_HOME/dsh-yibu/bridge.json`，否则用户主目录下的 `.dsh/...`。
 fn discovery_path() -> PathBuf {
     if let Ok(home) = std::env::var("DSH_HOME") {
         if !home.is_empty() {
-            return PathBuf::from(home).join("yibupet-dsh").join("bridge.json");
+            return PathBuf::from(home).join("dsh-yibu").join("bridge.json");
         }
     }
     let home = std::env::var("USERPROFILE")
@@ -37,13 +37,13 @@ fn discovery_path() -> PathBuf {
         .unwrap_or_default();
     PathBuf::from(home)
         .join(".dsh")
-        .join("yibupet-dsh")
+        .join("dsh-yibu")
         .join("bridge.json")
 }
 
-/// 解析桥接地址：环境变量 `YIBUPET_BRIDGE_URL` 优先，其次发现文件。
+/// 解析桥接地址：环境变量 `DSH_YIBU_BRIDGE_URL` 优先，其次发现文件。
 fn bridge_url() -> Option<String> {
-    if let Ok(url) = std::env::var("YIBUPET_BRIDGE_URL") {
+    if let Ok(url) = std::env::var("DSH_YIBU_BRIDGE_URL") {
         if !url.is_empty() {
             return Some(url.trim_end_matches('/').to_string());
         }

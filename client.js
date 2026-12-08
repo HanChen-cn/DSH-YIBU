@@ -1,4 +1,4 @@
-// yibupet-dsh 浏览器半侧：轮询宿主前缀路由，消费「切到某条会话」意图。
+// dsh-yibu 浏览器半侧：轮询宿主前缀路由，消费「切到某条会话」意图。
 // 桌宠点工作气泡 → 宿主写 focusSession → 这里调 uiWorkspace.openSession 把 DSH 页面切过去。
 // 纯副作用脚本（模块加载器契约：不能有顶层 import/export）。
 window.__ModuleLoader__.load({
@@ -7,7 +7,7 @@ window.__ModuleLoader__.load({
     return {
       inject: [],
       apply(ctx) {
-        const SEG = '/yibupet-7341';
+        const SEG = '/dsh-yibu-7341';
         // 文档基准地址（<base href="./"> 注入）→ 拼出前缀路由绝对地址，兼容反代子路径
         let base = '';
         try {
@@ -82,7 +82,7 @@ window.__ModuleLoader__.load({
             stopped = true;
             clearTimeout(timer);
           };
-        }, 'yibupet-dsh: focus watcher');
+        }, 'dsh-yibu: focus watcher');
       },
     };
   },
