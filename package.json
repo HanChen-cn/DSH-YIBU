@@ -1,6 +1,6 @@
 {
-  "name": "yibupet-dsh",
-  "version": "0.1.0",
+  "name": "dsh-yibu",
+  "version": "0.2.0",
   "private": true,
   "description": "把「一二和布布」桌宠接进 DeepSeek Harness：工作动态气泡、余额气泡、抛掷边缘物理反弹，键鼠实时监听原样保留。",
   "type": "module",

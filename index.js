@@ -24,7 +24,7 @@ import { registerWebRoute } from './lib/web-route.js';
 import { ensurePetRunning } from './lib/pet-launcher.js';
 
 /** 插件行 id（与 cordis.patch.yml 一致）。 */
-export const name = 'yibupet-dsh';
+export const name = 'dsh-yibu';
 
 /** 需要注入的服务：webServer（浏览器半侧前缀路由）+ agentDefaultModel（当前服务商）+ credentials（凭证）。 */
 export const inject = ['webServer', 'agentDefaultModel', 'credentials'];

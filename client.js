@@ -2,7 +2,7 @@
 // 桌宠点工作气泡 → 宿主写 focusSession → 这里调 uiWorkspace.openSession 把 DSH 页面切过去。
 // 纯副作用脚本（模块加载器契约：不能有顶层 import/export）。
 window.__ModuleLoader__.load({
-  id: 'yibupet-dsh',
+  id: 'dsh-yibu',
   factory() {
     return {
       inject: [],
