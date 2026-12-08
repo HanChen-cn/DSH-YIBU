@@ -15,7 +15,10 @@
 
 ### 📦 DSH 用户(一键)
 
-1. 安装本插件;
+1. **市场安装(推荐)**:设置 → 插件市场 → 添加索引
+   `https://raw.githubusercontent.com/HanChen-cn/YIBU-DSH/master/market/index.json`
+   → Discover 搜「**dsh-yibu**」→ 安装;
+   (或插件管理器「添加插件」直接指向本仓库目录)
 2. 首次启动自动下载桌宠到 `~/.dsh/yibupet-dsh/pet/` 并拉起 —— 完事,无需其它操作。
 
 之后 DSH 干活时气泡自动亮起;**点击气泡**跳转会话;**右键桌宠 →「看看余额」**手动刷新余额。
