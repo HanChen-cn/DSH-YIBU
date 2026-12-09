@@ -1,8 +1,10 @@
-# 发布流水线：推送 v* tag → Windows 构建桌宠 → 自动发布 GitHub Release
+# 发布流水线：推送 v* tag → Windows + macOS 构建桌宠 → 自动发布 GitHub Release
 #
-# 用法：git tag v0.1.0 && git push origin main --tags
-# 产物：Release 附件 yierbubu.exe + yierbubu.exe.sha256（插件自动下载用，带校验）
-# 插件侧下载地址用 releases/latest/download/…，发版零改动。
+# 用法：git tag vX.Y.Z && git push origin master --tags
+# 产物：
+#   Windows：yierbubu.exe + yierbubu.exe.sha256
+#   macOS：  yierbubu-macos.zip（内含 .app）+ yierbubu-macos.zip.sha256 + yierbubu-macos.dmg
+# 插件侧下载地址用 releases/latest/download/…，按平台选产物，发版零改动。
 
 name: release
 
@@ -62,4 +64,51 @@ jobs:
           files: |
             runtime/pet/src-tauri/target/release/yierbubu.exe
             yierbubu.exe.sha256
+          generate_release_notes: true
+
+  release-pet-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: runtime/pet/package-lock.json
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: runtime/pet/src-tauri
+
+      - name: 类型检查
+        working-directory: runtime/pet
+        run: |
+          npm ci
+          npx tsc --noEmit
+
+      - name: 构建桌宠（.app + .dmg）
+        working-directory: runtime/pet
+        # tauri build 自带 beforeBuildCommand（npm run build）与 custom-protocol 内嵌
+        run: npx tauri build
+
+      - name: 打包产物（zip 供插件自动下载，dmg 供手动安装）
+        run: |
+          APP_PATH=$(ls -d runtime/pet/src-tauri/target/release/bundle/macos/*.app | head -1)
+          ditto -c -k --sequesterRsrc --keepParent "$APP_PATH" yierbubu-macos.zip
+          DMG_PATH=$(ls runtime/pet/src-tauri/target/release/bundle/dmg/*.dmg | head -1)
+          cp "$DMG_PATH" yierbubu-macos.dmg
+          shasum -a 256 yierbubu-macos.zip | awk '{print $1"  yierbubu-macos.zip"}' > yierbubu-macos.zip.sha256
+          cat yierbubu-macos.zip.sha256
+          ls -lh yierbubu-macos.zip yierbubu-macos.dmg
+
+      - name: 发布到 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            yierbubu-macos.zip
+            yierbubu-macos.zip.sha256
+            yierbubu-macos.dmg
           generate_release_notes: true

@@ -19,14 +19,17 @@
    `https://raw.githubusercontent.com/HanChen-cn/YIBU-DSH/master/market/index.json`
    → Discover 搜「**dsh-yibu**」→ 安装；
    （或插件管理器「添加插件」直接指向本仓库目录）
-2. 首次启动自动下载桌宠到 `~/.dsh/dsh-yibu/pet/` 并拉起 —— 完事，无需其它操作。
+2. 首次启动自动下载桌宠（按平台取 Windows / macOS 产物）到 `~/.dsh/dsh-yibu/pet/` 并拉起 —— 完事，无需其它操作。
 
 之后 DSH 干活时气泡自动亮起；**点击气泡**跳转会话；**右键桌宠 →「看看余额」**手动刷新余额。
 
 ### 🖥️ 无 DSH 用户
 
-1. 从 [Releases](https://github.com/HanChen-cn/YIBU-DSH/releases) 下载 `yierbubu.exe`（绿色单文件，免安装）；
-2. 双击运行 —— 完事。
+1. 从 [Releases](https://github.com/HanChen-cn/YIBU-DSH/releases) 下载桌宠（绿色免安装）：
+   - **Windows**：`yierbubu.exe`，双击运行；
+   - **macOS**（Apple Silicon）：`yierbubu-macos.zip` 解压得到 `.app`，或直接装 `yierbubu-macos.dmg`；
+     首次使用全局键鼠跟敲需按设置页指引授权「辅助功能」（系统设置 → 隐私与安全性）。
+2. 运行 —— 完事。
 
 桌宠本体功能 100% 可用，气泡保持安静（无数据源、无报错）。以后哪天装了 DSH 和本插件，桥接自动接上，无需重装桌宠。
 
