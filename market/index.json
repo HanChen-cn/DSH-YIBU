@@ -37,6 +37,16 @@
       },
       "versions": [
         {
+          "version": "0.2.2",
+          "publishTimestamp": 1796810265,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/HanChen-cn/YIBU-DSH",
+            "commit": "b0c7d3effb0c18957551aef8ecaac8f6b037d527"
+          },
+          "engines": {}
+        },
+        {
           "version": "0.2.1",
           "publishTimestamp": 1796716998,
           "source": {
